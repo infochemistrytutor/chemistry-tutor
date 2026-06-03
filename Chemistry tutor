@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Chemistry Classes | Expert Tuition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #0dcaf0;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+            --success-color: #198754;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--dark-color);
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+
+        /* --- Navbar --- */
+        header {
+            background-color: #ffffff;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .cta-btn {
+            background-color: var(--primary-color);
+            color: white !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            transition: background 0.3s !important;
+        }
+
+        .cta-btn:hover {
+            background-color: #0b5ed7;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(13, 110, 253, 0.1), rgba(13, 202, 240, 0.1)), url('https://images.unsplash.com/photo-1532187863486-abf9d39d6618?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            margin-left: calc((100% - 1200px) / 2 + 2rem);
+        }
+        @media(max-width: 1200px) {
+            .hero-content { margin-left: 0; }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #4a5568;
+        }
+
+        .btn-large {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+            box-shadow: 0 4px 6px rgba(13, 110, 253, 0.2);
+        }
+
+        .btn-large:hover {
+            background-color: #0b5ed7;
+        }
+
+        /* --- Features/About Section --- */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--light-color);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e9ecef;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        /* --- Courses Section --- */
+        .bg-light {
+            background-color: var(--light-color);
+        }
+        
+        .bg-light .card {
+            background: #ffffff;
+        }
+
+        .course-badge {
+            background-color: rgba(13, 110, 253, 0.1);
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        /* --- Contact Section --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item i {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            width: 30px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        input, textarea {
+            padding: 0.75rem;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        form button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        form button:hover {
+            background-color: #0b5ed7;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Menu Toggle --- */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media(max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                padding: 1rem 2rem;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                gap: 1rem;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-flask"></i> Quantum Chemistry
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-list">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Why Us</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#contact" class="cta-btn">Book a Demo</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Master <span>Chemistry</span> With Confidence</h1>
+            <p>Expert online and offline tuition tailored to unlock your academic potential. Break down complex equations, ace your exams, and build a solid foundation.</p>
+            <a href="#contact" class="btn-large">Start Learning Today</a>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <h2 class="section-title">Our Learning Edge</h2>
+        <div class="grid-3">
+            <div class="card">
+                <i class="fa-solid fa-atom"></i>
+                <h3>Simplified Concepts</h3>
+                <p>We break down high-level physical, organic, and inorganic chemistry mechanisms into easily digestible, visual steps.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-square-poll-vertical"></i>
+                <h3>Exam-Oriented Prep</h3>
+                <p>Regular mock tests, comprehensive problem sheets, and rigorous solving of past board and competitive examination papers.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-user-graduate"></i>
+                <h3>Personalized Attention</h3>
+                <p>Small batch sizes designed to encourage regular doubt-solving, targeted feedback, and customized learning paces.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="bg-light" id="courses">
+        <section class="section">
+            <h2 class="section-title">Programs Offered</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="course-badge">High School</span>
+                    <h3>Foundational Chemistry</h3>
+                    <p>Building core conceptual clarity for school boards, introducing basic bonding, periodic tables, and basic stoichiometry.</p>
+                </div>
+                <div class="card">
+                    <span class="course-badge">Higher Secondary</span>
+                    <h3>Organic & Inorganic Mastery</h3>
+                    <p>In-depth coverage of reaction mechanisms, functional groups, thermodynamics, and coordination compounds for pre-university students.</p>
+                </div>
+                <div class="card">
+                    <span class="course-badge">Competitive</span>
+                    <h3>Advanced Test Prep</h3>
+                    <p>Rigorous, fast-paced conceptual problem-solving specialized for clearing highly competitive engineering and medical entrance exams.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="section" id="contact">
+        <h2 class="section-title">Schedule a Free Demo Session</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <p style="margin-bottom: 2rem; color: #4a5568;">Have questions about batch timings, fees, or custom crash courses? Drop us a message, and we'll get back to you within 24 hours.</p>
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>contact@quantumchemistry.com</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+91 98765 43210</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Adajan / Abrama Road, Surat, Gujarat</span>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="leadForm">
+                    <div class="form-group">
+                        <label for="name">Student / Parent Name</label>
+                        <input type="text" id="name" required placeholder="Enter full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="Enter email address">
+                    </div>
+                    <div class="form-group">
+                        <label for="grade">Current Grade / Target Exam</label>
+                        <input type="text" id="grade" required placeholder="e.g., Class 11, JEE, NEET">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" rows="4" placeholder="Tell us how we can help you..."></textarea>
+                    </div>
+                    <button type="submit">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Quantum Chemistry Classes. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Responsive Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        mobileMenu.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked on mobile
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('active');
+            });
+        });
+
+        // Basic Form Submission Handler
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`Thank you, ${name}! Your demo session request has been received. We will contact you shortly.`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>
